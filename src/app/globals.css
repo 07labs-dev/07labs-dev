@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman",
+    serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, monospace;
+}
+
+@theme {
+  /* Solar cream and golden-yellow surfaces */
+  --color-paper: #fff7e3;
+  --color-paper-light: #fffcf0;
+  --color-paper-deep: #ffe6a8;
+  --color-sun: #ffd24a;
+  --color-ink: #2a1708;
+  --color-ink-muted: #6e4d2c;
+  --color-line: #e8d3a5;
+
+  /* Roasted amber dark sections */
+  --color-night: #1f1107;
+  --color-night-soft: #2c1a0c;
+  --color-night-ink: #fff3d4;
+  --color-night-muted: #d8b789;
+  --color-night-line: #4a2c15;
+
+  /* Burnt orange accent — AA on every light surface; golden variant for dark */
+  --color-accent: #a63305;
+  --color-accent-bright: #ffb52e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-paper);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent-bright);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .shell {
+      padding-inline: 4rem;
+    }
+  }
+
+  .text-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(
+      in srgb,
+      currentColor 32%,
+      transparent
+    );
+    transition:
+      color 200ms ease,
+      text-decoration-color 200ms ease;
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -0.4rem;
+    left: 0;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+
+  /* Paper grain: sits above the page, below native top-layer dialogs. */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Hero schematic */
+  .schematic {
+    container-type: inline-size;
+  }
+
+  .schematic-monogram {
+    font-size: 15.5cqw;
+    line-height: 0.8;
+  }
+
+  .schematic-label {
+    display: none;
+    font-size: clamp(0.5625rem, 2.05cqw, 0.6875rem);
+  }
+
+  @container (min-width: 19.75rem) {
+    .schematic-label {
+      display: inline-flex;
+    }
+  }
+
+  .schematic-orbit {
+    transform-box: view-box;
+    transform-origin: 300px 300px;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-ink) 5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-ink) 5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 40px 40px;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(
+      circle at center,
+      black 25%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
+  }
+
+  .status-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background-color: currentColor;
+  }
+
+  /* Oversized closing wordmark in the footer — full black, typed live */
+  .footer-wordmark {
+    font-size: clamp(3.75rem, 22.5vw, 21.5rem);
+    line-height: 0.78;
+  }
+
+  .footer-wordmark-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-wordmark-stage > span {
+    grid-area: 1 / 1;
+    align-self: start;
+    line-height: 0.78;
+  }
+
+  .footer-wordmark-ghost {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .footer-wordmark .terminal-cursor {
+    display: inline-block;
+    width: 0.3em;
+    height: 0.7em;
+    margin-left: 0.12em;
+    flex-shrink: 0;
+    background-color: currentColor;
+  }
+
+  /* Native <dialog> used for the mobile menu */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-menu::backdrop {
+    background-color: var(--color-night);
+  }
+
+  html:has(.mobile-menu[open]) {
+    overflow: hidden;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes status-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.55);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes terminal-blink {
+  0%,
+  49.99% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  /* Scroll-driven reveals, no JavaScript. Browsers without view timelines
+     simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 26%;
+    }
+  }
+
+  .schematic-orbit {
+    animation: orbit 52s linear infinite;
+  }
+
+  /* Closing wordmark: typed live in a loop once it scrolls into view. The
+     cursor stays solid while glyphs are landing or being deleted, then blinks
+     again during the holds. */
+  .footer-wordmark .terminal-cursor {
+    animation: terminal-blink 1.1s linear infinite;
+  }
+
+  .footer-wordmark[data-phase="typing"] .terminal-cursor,
+  .footer-wordmark[data-phase="deleting"] .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+
+  .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+    border: 1px solid currentColor;
+    border-radius: inherit;
+    animation: status-pulse 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+
+  .mobile-menu[open] {
+    animation: menu-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .grain {
+    display: none;
+  }
+
+  .reveal,
+  .hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .footer-wordmark-ghost {
+    visibility: visible;
+  }
+
+  .footer-wordmark-live {
+    display: none;
+  }
+}
